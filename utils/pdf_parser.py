@@ -3,9 +3,12 @@ import docx
 import io
 import base64
 import re
+import os
 from groq import Groq
 
-GROQ_API_KEY = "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"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+if not GROQ_API_KEY:
+    raise ValueError("GROQ_API_KEY environment variable is not set")
 vision_client = Groq(api_key=GROQ_API_KEY)
 
 def extract_text_from_image(file_content: bytes, filename: str) -> str:

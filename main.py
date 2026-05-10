@@ -7,6 +7,10 @@ from typing import List, Optional
 import os
 import uuid
 import traceback
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 from utils.pdf_parser import extract_text_from_file
 from utils.groq_analysis import analyze_contract
